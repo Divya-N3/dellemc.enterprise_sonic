@@ -14,7 +14,7 @@ created
 from __future__ import absolute_import, division, print_function
 __metaclass__ = type
 
-from ast import literal_eval
+import json
 
 from ansible.module_utils._text import to_text
 from ansible.module_utils.common.validation import check_required_arguments
@@ -206,7 +206,7 @@ class L2_acls(ConfigBase):
     def _handle_failure_response(self, connection_error):
         log = None
         try:
-            response = literal_eval(connection_error.args[0])
+            response = json.loads(connection_error.args[0])
             error_app_tag = response['ietf-restconf:errors']['error'][0].get('error-app-tag')
         except Exception:
             pass

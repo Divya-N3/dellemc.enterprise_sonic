@@ -1,6 +1,9 @@
-sonic1 ansible_host=100.94.81.17 ansible_user=admin ansible_password=admin
-sonic2 ansible_host=100.94.81.19 ansible_user=admin ansible_password=admin
-#sonic2 ansible_user=admin ansible_password=admin
+# NOTE: Replace placeholder credentials with Ansible Vault encrypted variables
+# or environment variable references before use. Never commit plaintext passwords.
+# Example using environment variable: ansible_password={{ lookup('env', 'SONIC_PASSWORD') }}
+# Example using Ansible Vault: ansible_password={{ vault_sonic_password }}
+sonic1 ansible_host=<host_ip> ansible_user=admin ansible_password=<vault_sonic_password>
+sonic2 ansible_host=<host_ip> ansible_user=admin ansible_password=<vault_sonic_password>
 
 [datacenter]
 sonic1
@@ -10,4 +13,5 @@ sonic2
 ansible_network_os=dellemc.enterprise_sonic.sonic
 ansible_python_interpreter=/usr/bin/python3.11
 ansible_httpapi_use_ssl=true
+# WARNING: Certificate validation is disabled. Enable in production to prevent MITM attacks.
 ansible_httpapi_validate_certs=false
