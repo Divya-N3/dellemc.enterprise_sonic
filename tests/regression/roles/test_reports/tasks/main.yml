@@ -15,7 +15,7 @@
   ansible.builtin.blockinfile:
     path: "{{ report_dir }}/regression-{{ file_suffix }}.html"
     block: "{{ lookup('template', 'regression_html_report.j2') }}"
-    mode: "00777"
+    mode: "0644"
     create: true
     marker: ""
   delegate_to: localhost

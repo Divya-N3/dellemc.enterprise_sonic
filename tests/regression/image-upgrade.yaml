@@ -8,11 +8,12 @@
   tasks:
     - name: Download image from build server
       ansible.builtin.get_url:
+        # WARNING: Using plain HTTP for firmware download. Use HTTPS and verify checksums in production.
         # url: "http://10.14.1.208/work/sonic_archive1/dell_sonic_3.1.x_share/{{ build_number }}/sonic-broadcom.bin"
         # url: http://devopsweb.force10networks.com/tftpboot/SONIC/dell_sonic_3.1.x_share/last_good/sonic-broadcom.bin
         url: http://10.14.1.69/tftpboot/SONIC/dell_sonic_3.1.x_share/{{ build_number }}/sonic-broadcom.bin
         dest: /tmp/sonic-broadcom-{{ build_number }}.bin
-        mode: '0777'
+        mode: '0644'
     - name: Install the downloaded image
       become: true
       ansible.builtin.command: sonic_installer install /tmp/sonic-broadcom-{{ build_number }}.bin -y

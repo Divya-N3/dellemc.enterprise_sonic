@@ -45,8 +45,9 @@ class LdapArgs(object):  # pylint: disable=R0903
                 'bind_timelimit': {'type': 'int'},
                 'binddn': {'type': 'str'},
                 'bindpw': {
+                    'no_log': True,
                     'options': {
-                        'pwd': {'required': True, 'type': 'str'},
+                        'pwd': {'required': True, 'type': 'str', 'no_log': True},
                         'encrypted': {'type': 'bool'},
                     },
                     'type': 'dict'
@@ -113,7 +114,7 @@ class LdapArgs(object):  # pylint: disable=R0903
                 },
                 'nss_base_group': {'type': 'str'},
                 'nss_base_netgroup': {'type': 'str'},
-                'nss_base_passwd': {'no_log': True, 'type': 'str'},
+                'nss_base_passwd': {'type': 'str'},
                 'nss_base_shadow': {'type': 'str'},
                 'nss_base_sudoers': {'type': 'str'},
                 'nss_initgroups_ignoreusers': {'type': 'str'},
